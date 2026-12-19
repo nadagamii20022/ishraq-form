@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>استمارة الإنجاز والحضور · مسار النخبة</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap">
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+--bg:#fff8f0;--card:#ffffff;--ink:#2b2118;--mute:#7a6a5c;--line:#f0e1d0;--or:#e8731a;--or2:#ff9a45;--or-ink:#fff;--soft:#fff0e1;--good:#2f8f5b;--bad:#c0463a;--sh:0 10px 30px rgba(232,115,26,.10)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1a1410;--card:#241c16;--ink:#f5ebe0;--mute:#b09d8b;--line:#3a2d23;--or:#ff9a45;--or2:#e8731a;--or-ink:#1a1410;--soft:#31241a;--good:#5fc58b;--bad:#e5877d;--sh:0 10px 30px rgba(0,0,0,.35)}}
+:root[data-theme="dark"]{--bg:#1a1410;--card:#241c16;--ink:#f5ebe0;--mute:#b09d8b;--line:#3a2d23;--or:#ff9a45;--or2:#e8731a;--or-ink:#1a1410;--soft:#31241a;--good:#5fc58b;--bad:#e5877d;--sh:0 10px 30px rgba(0,0,0,.35)}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:'Tajawal',system-ui,sans-serif;line-height:1.75;overflow-x:hidden;min-height:100vh}
+.blob{position:fixed;border-radius:50%;filter:blur(60px);opacity:.35;z-index:0;pointer-events:none;animation:float 14s ease-in-out infinite}
+.b1{width:340px;height:340px;background:var(--or2);top:-120px;left:-100px}
+.b2{width:300px;height:300px;background:#ffd2a1;bottom:-110px;right:-90px;animation-delay:-6s}
+@keyframes float{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(30px,24px) scale(1.12)}}
+main{position:relative;z-index:1;max-width:660px;margin:0 auto;padding:22px 16px 60px}
+.brand{display:flex;align-items:center;gap:12px;margin-bottom:6px;animation:rise .8s both}
+.logo{width:46px;height:46px;border-radius:14px;background:linear-gradient(135deg,var(--or),var(--or2));display:grid;place-items:center;color:#fff;font-weight:800;font-size:22px;box-shadow:0 8px 20px rgba(232,115,26,.35)}
+h1{font-size:clamp(24px,6vw,32px);margin:0;color:var(--or);font-weight:800;line-height:1.3}
+.sub{margin:2px 0 18px;color:var(--mute);font-size:15px;animation:rise .8s .1s both}
+.nav{display:flex;justify-content:space-between;align-items:center;font-size:14px;color:var(--mute);margin-bottom:8px}
+.prog{height:6px;background:var(--line);border-radius:6px;overflow:hidden;margin-bottom:6px}
+.prog i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--or2),var(--or));border-radius:6px;transition:width .7s cubic-bezier(.2,.9,.3,1)}
+.dots{display:flex;gap:8px;margin-bottom:16px}
+.dots span{flex:1;font-size:12.5px;text-align:center;color:var(--mute);transition:.4s}
+.dots span.on{color:var(--or);font-weight:700}
+.stage{position:relative}
+.step{display:none}
+.step.show{display:block}
+.step.in-f{animation:inF .65s cubic-bezier(.2,.9,.3,1) both}
+.step.in-b{animation:inB .65s cubic-bezier(.2,.9,.3,1) both}
+.step.out-f{display:block;position:absolute;inset:0;animation:outF .45s ease both;pointer-events:none}
+.step.out-b{display:block;position:absolute;inset:0;animation:outB .45s ease both;pointer-events:none}
+@keyframes inF{from{opacity:0;transform:translateX(-60px) scale(.97)}to{opacity:1;transform:none}}
+@keyframes inB{from{opacity:0;transform:translateX(60px) scale(.97)}to{opacity:1;transform:none}}
+@keyframes outF{to{opacity:0;transform:translateX(60px) scale(.97)}}
+@keyframes outB{to{opacity:0;transform:translateX(-60px) scale(.97)}}
+@keyframes rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:20px;box-shadow:var(--sh)}
+.step.show .rv{animation:rise .6s both;animation-delay:calc(var(--i,0)*70ms + 120ms)}
+h2{font-size:21px;margin:0 0 4px;color:var(--or);font-weight:800}
+.hint{color:var(--mute);font-size:14.5px;margin:0 0 16px}
+input[type=text],textarea{width:100%;font:inherit;color:inherit;background:var(--bg);border:1.5px solid var(--line);border-radius:14px;padding:13px 15px;transition:.25s;resize:vertical}
+input[type=text]:focus,textarea:focus{outline:none;border-color:var(--or);box-shadow:0 0 0 4px rgba(232,115,26,.15)}
+textarea{min-height:64px}
+.course{border:1.5px solid var(--line);border-radius:16px;padding:12px;margin-bottom:12px;background:var(--card);transition:.3s}
+.course:has(input[type=checkbox]:checked){border-color:var(--or);background:var(--soft);transform:translateY(-2px)}
+.ctop{display:flex;gap:12px;align-items:center;cursor:pointer;font-weight:700}
+.ctop input{position:absolute;opacity:0}
+.box{width:26px;height:26px;border-radius:9px;border:2px solid var(--line);display:grid;place-items:center;flex:none;transition:.3s;background:var(--bg)}
+.box svg{width:16px;height:16px;stroke:#fff;stroke-width:3;fill:none;stroke-dasharray:24;stroke-dashoffset:24;transition:stroke-dashoffset .4s .05s}
+.ctop input:checked+.box{background:var(--or);border-color:var(--or);transform:scale(1.1)}
+.ctop input:checked+.box svg{stroke-dashoffset:0}
+.ctop input:focus-visible+.box{box-shadow:0 0 0 4px rgba(232,115,26,.3)}
+.course textarea{margin-top:10px;min-height:54px;font-size:14.5px}
+.meet{padding:14px 0;border-top:1px dashed var(--line)}
+.meet:first-of-type{border-top:0;padding-top:0}
+.meet .t{font-weight:700;margin-bottom:9px}
+.opts{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}
+.opts label{position:relative;text-align:center;font-size:13.5px;padding:10px 4px;border:1.5px solid var(--line);border-radius:12px;cursor:pointer;background:var(--bg);transition:.25s}
+.opts label:hover{transform:translateY(-2px);border-color:var(--or2)}
+.opts input{position:absolute;opacity:0;inset:0;cursor:pointer}
+.opts label:has(input:checked){background:linear-gradient(135deg,var(--or),var(--or2));color:var(--or-ink);border-color:transparent;font-weight:700;transform:scale(1.04);box-shadow:0 6px 14px rgba(232,115,26,.3)}
+.opts label:has(input:focus-visible){outline:2px solid var(--or);outline-offset:2px}
+.opts.two{grid-template-columns:repeat(2,1fr)}.opts.days{grid-template-columns:repeat(2,1fr);margin-top:12px}.sec{margin-top:20px;padding-top:16px;border-top:1px dashed var(--line)}.sec h3{margin:0 0 6px;font-size:18px;color:var(--or)}
+.actions{display:flex;gap:10px;margin-top:16px}
+button{font:inherit;cursor:pointer;border-radius:14px;padding:13px 20px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);transition:.25s;position:relative;overflow:hidden}
+button:hover{transform:translateY(-2px)}
+button:active{transform:scale(.97)}
+button.main{flex:1;background:linear-gradient(135deg,var(--or),var(--or2));color:var(--or-ink);border-color:transparent;font-weight:800;font-size:16px;box-shadow:0 8px 20px rgba(232,115,26,.32)}
+button.main::after{content:"";position:absolute;top:0;bottom:0;width:60px;left:-80px;background:linear-gradient(100deg,transparent,rgba(255,255,255,.45),transparent);animation:shine 3.4s infinite}
+@keyframes shine{to{left:120%}}
+button:disabled{opacity:.6}
+.msg{margin:12px 0 0;font-size:14.5px;min-height:22px}
+.err{color:var(--bad);animation:shake .4s}.ok{color:var(--good)}
+@keyframes shake{25%{transform:translateX(6px)}75%{transform:translateX(-6px)}}
+.done{text-align:center;padding:36px 14px}
+.done svg{width:92px;height:92px}
+.done circle{fill:none;stroke:var(--or);stroke-width:5;stroke-dasharray:290;stroke-dashoffset:290;animation:dr 1s .1s forwards}
+.done path{fill:none;stroke:var(--or);stroke-width:6;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:60;stroke-dashoffset:60;animation:dr .6s .9s forwards}
+@keyframes dr{to{stroke-dashoffset:0}}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.wrap{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:14px;min-width:460px}
+th,td{padding:9px 10px;border-bottom:1px solid var(--line);text-align:right;vertical-align:top}
+th{color:var(--or);font-weight:700;white-space:nowrap}
+td small{color:var(--mute)}
+details summary{cursor:pointer;color:var(--or)}
+.bar{display:flex;height:9px;border-radius:5px;overflow:hidden;background:var(--line);margin:5px 0 2px}
+.bar i{display:block;transition:width .8s}
+.f{background:var(--good)}.p{background:var(--or2)}.n{background:var(--bad)}
+a{color:var(--or)}
+.hide{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-delay:0ms!important;transition-duration:.01ms!important}}
+
+</style>
+</head>
+<body>
+<div class="blob b1"></div><div class="blob b2"></div>
+<main>
+<div id="formView">
+  <div class="brand"><div class="logo">إ</div><h1>استمارة الإنجاز والحضور</h1></div>
+  <p class="sub">مسار النخبة · إشراق-مجموعة سعد بن معاذ</p>
+  <div class="nav"><span id="stepLbl"></span></div>
+  <div class="prog"><i id="pbar"></i></div>
+  <div class="dots" id="dots"></div>
+
+  <div class="stage" id="stage">
+    <div class="step" data-s="0"><div class="card">
+      <h2 class="rv" style="--i:0">حيّاك الله 👋</h2>
+      <p class="hint rv" style="--i:1">خطوات قصيرة لتحديث وضعك في المسار، وبكل صدق. ابدأ ببياناتك:</p>
+      <input class="rv" style="--i:2" type="text" id="name" placeholder="الاسم الكامل" autocomplete="name">
+      <input class="rv" style="--i:3;margin-top:10px" type="text" id="tg" placeholder="معرّف التيليجرام (مثال: @username)" autocomplete="off">
+    </div></div>
+
+    <div class="step" data-s="1"><div class="card">
+      <h2 class="rv" style="--i:0">المقررات</h2>
+      <p class="hint rv" style="--i:1">أشّر على ما أنجزته، واكتب تحت كل مقرر إذا كانت هناك ملاحظة (مثلًا: الحلقة التي توقفت عندها).</p>
+      <div id="courses"></div>
+    </div></div>
+
+    <div class="step" data-s="2"><div class="card">
+      <h2 class="rv" style="--i:0">اللقاءات التربوية</h2>
+      <p class="hint rv" style="--i:1">اختر حضورك في كل لقاء.</p>
+      <div class="rv" style="--i:2;font-weight:800;color:var(--or);font-size:18px;margin-bottom:6px">الأدب</div>
+      <div id="meets"></div>
+    </div></div>
+
+    <div class="step" data-s="3"><div class="card">
+      <h2 class="rv" style="--i:0">توقيت المجالس التربوية</h2>
+      <p class="hint rv" style="--i:1">هل التوقيت الحالي للمجالس التربوية مناسب لك؟</p>
+      <div class="opts two rv" style="--i:2"><label><input type="radio" name="tm" value="yes">نعم، مناسب</label><label><input type="radio" name="tm" value="no">لا، لا يناسبني</label></div>
+      <div id="alt" class="hide"><p class="hint" style="margin:16px 0 0">اختر الأوقات الأقرب إليك (يمكنك اختيار أكثر من يوم):</p>
+        <div class="opts days"><label><input type="checkbox" value="السبت 9">السبت · الساعة 9</label><label><input type="checkbox" value="الأحد 8">الأحد · الساعة 8</label><label><input type="checkbox" value="الثلاثاء 9:30">الثلاثاء · 9:30</label><label><input type="checkbox" value="الأربعاء 9:30">الأربعاء · 9:30</label><label><input type="checkbox" value="الجمعة 9">الجمعة · الساعة 9</label></div></div>
+      <div id="why" class="sec hide"><h3>ما سبب غيابك؟</h3>
+        <p class="hint" style="margin-bottom:10px">دائم: التزام ثابت يتعارض مع الوقت (دراسة، عمل…). عارض: ظرف طارئ مرّ بك هذه المرة.</p>
+        <div class="opts two"><label><input type="radio" name="ak" value="perm">سبب دائم</label><label><input type="radio" name="ak" value="temp">سبب عارض</label></div>
+        <textarea id="absNote" style="margin-top:10px" placeholder="وضّح السبب إن أحببت (اختياري)"></textarea></div>
+    </div></div>
+
+    <div class="step" data-s="4"><div class="card">
+      <h2 class="rv" style="--i:0">استفساراتك وملاحظاتك</h2>
+      <p class="hint rv" style="--i:1">اكتب هنا أي سؤال أو ملاحظة أو اقتراح، وإن لم يكن لديك شيء فاتركها فارغة.</p>
+      <textarea class="rv" style="--i:2;min-height:140px" id="gen" placeholder="اكتب هنا…"></textarea>
+    </div></div>
+  </div>
+
+  <div class="actions">
+    <button id="back" class="hide">رجوع</button>
+    <button id="next" class="main">التالي</button>
+  </div>
+  <p class="msg" id="msg" role="status"></p>
+  <button id="copy" class="hide" style="width:100%;margin-top:6px">نسخ الرد كنص لإرساله مباشرة</button>
+</div>
+
+<div id="doneView" class="hide"><div class="card done">
+  <svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="46"/><path d="M30 52l14 14 27-30"/></svg>
+  <h2 style="margin-top:14px">وصلنا ردك، بارك الله فيكم</h2>
+  <p class="hint" style="margin:0">يمكنكم إغلاق الصفحة.</p>
+</div></div>
+
+
+</main>
+
+<script>
+/* ===== عدّل القوائم هنا ===== */
+const COURSES=["تهذيب الداء والدواء","سلسلة مراقي العبودية","كامل الصورة","مدخل إلى علوم القرآن","الدليل إلى القرآن","أنوار الأنبياء","مدخل إلى علم الفقه"];
+const MEETINGS=["لماذا نتأدب مع الله","كيف نتأدب مع الله","الأدب مع الرسول ﷺ","الأدب مع الصحابة رضوان الله عليهم"];
+/* ============================ */
+const LABELS=["الاسم","المقررات","اللقاءات","التوقيت","استفسارات"];
+const $=id=>document.getElementById(id);
+const ENDPOINT="https://script.google.com/macros/s/AKfycbwy1KloqQd0xNRAoBaSxdu0wtZTYC8ALOwAUxuiXceV3KzGYZLQR6aEVeIYTOu-3_odiw/exec";
+let cur=0,busy=false;
+
+$('dots').innerHTML=LABELS.map(l=>`<span>${l}</span>`).join('');
+$('courses').innerHTML=COURSES.map((c,i)=>`<div class="course rv" style="--i:${i+2}"><label class="ctop"><input type="checkbox" data-i="${i}"><span class="box"><svg viewBox="0 0 24 24"><path d="M4 12l5 5L20 6"/></svg></span><span>${c}</span></label><textarea data-n="${i}" placeholder="ملاحظات حول هذا المقرر (اختياري)"></textarea></div>`).join('');
+$('meets').innerHTML=MEETINGS.map((m,i)=>`<div class="meet rv" style="--i:${i+2}"><div class="t">${m}</div><div class="opts">
+<label><input type="radio" name="m${i}" value="full">حضرته كاملًا</label>
+<label><input type="radio" name="m${i}" value="part">حضرت جزءًا منه</label>
+<label><input type="radio" name="m${i}" value="none">لم أحضره للأسف</label></div></div>`).join('');
+
+function collect(){
+  const a={name:$('name').value.trim(),tg:$('tg').value.trim(),gen:$('gen').value.trim(),meets:{},
+    courses:COURSES.map((c,i)=>({n:c,done:document.querySelector(`input[data-i="${i}"]`).checked,note:document.querySelector(`textarea[data-n="${i}"]`).value.trim()}))};
+  MEETINGS.forEach((m,i)=>{const r=document.querySelector(`input[name=m${i}]:checked`);a.meets[m]=r?r.value:null});
+  const tm=document.querySelector('input[name=tm]:checked');a.timeOk=tm?tm.value:null;a.days=a.timeOk==='no'?[...document.querySelectorAll('#alt input:checked')].map(x=>x.value):[];
+  const ak=document.querySelector('input[name=ak]:checked');a.absKind=missedAny(a)&&ak?ak.value:null;a.absNote=missedAny(a)?$('absNote').value.trim():'';
+  return a;
+}
+function asText(a){
+  return `الاسم: ${a.name}\nالتيليجرام: ${a.tg}\n\nالمقررات:\n`+a.courses.map(c=>`- ${c.n}: ${c.done?'أنجزته':'لم أنجزه'}${c.note?' (ملاحظة: '+c.note+')':''}`).join('\n')+
+  `\n\nاللقاءات:\n`+MEETINGS.map(m=>`- ${m}: ${({full:'حضرته كاملًا',part:'حضرت جزءًا',none:'لم أحضره'})[a.meets[m]]||'—'}`).join('\n')+(a.timeOk?`\n\nالتوقيت: ${a.timeOk==='yes'?'مناسب':'غير مناسب، الأقرب لي: '+a.days.join('، ')}`:'')+(a.absKind?`\n\nسبب الغياب: ${a.absKind==='perm'?'دائم':'عارض'}${a.absNote?' - '+a.absNote:''}`:'')+(a.gen?`\n\nاستفسارات: ${a.gen}`:'');
+}
+function missedAny(a){return MEETINGS.some(m=>a.meets[m]==='part'||a.meets[m]==='none')}
+function msg(t,c){const e=$('msg');e.className='msg';void e.offsetWidth;e.textContent=t;e.className='msg '+(c||'')}
+
+function show(n,dir){
+  const steps=[...document.querySelectorAll('.step')];
+  const old=steps[cur],nw=steps[n];
+  if(old&&n!==cur){old.className='step out-'+dir;setTimeout(()=>old.className='step',430)}
+  nw.className='step show in-'+dir;
+  cur=n;
+  $('pbar').style.width=((n+1)/steps.length*100)+'%';
+  $('stepLbl').textContent=`الخطوة ${n+1} من ${steps.length}`;
+  [...$('dots').children].forEach((d,i)=>d.classList.toggle('on',i<=n));
+  $('back').classList.toggle('hide',n===0);
+  $('next').textContent=n===steps.length-1?'إرسال ✨':'التالي';
+  if(n===3)prep();msg('');window.scrollTo({top:0,behavior:'smooth'});
+}
+function valid(){
+  if(cur===0&&!$('name').value.trim()){msg('اكتب اسمك أولًا.','err');$('name').focus();return false}
+  if(cur===0&&!$('tg').value.trim()){msg('اكتب معرّف التيليجرام.','err');$('tg').focus();return false}
+  if(cur===3){const tm=document.querySelector('input[name=tm]:checked');if(!tm){msg('أجب: هل التوقيت مناسب لك؟','err');return false}
+    if(tm.value==='no'&&!document.querySelector('#alt input:checked')){msg('اختر يومًا واحدًا على الأقل من الاقتراحات.','err');return false}
+    if(!$('why').classList.contains('hide')&&!document.querySelector('input[name=ak]:checked')){msg('اختر سبب الغياب: دائم أم عارض.','err');return false}}
+  if(cur===2){const miss=MEETINGS.find((m,i)=>!document.querySelector(`input[name=m${i}]:checked`));if(miss){msg('اختر حضورك في: '+miss,'err');return false}}
+  return true;
+}
+$('next').onclick=()=>{
+  if(busy||!valid())return;
+  if(cur<4)show(cur+1,'f');else send();
+};
+$('back').onclick=()=>{if(!busy&&cur>0)show(cur-1,'b')};
+$('name').addEventListener('keydown',e=>{if(e.key==='Enter')$('next').click()});
+
+function prep(){$('why').classList.toggle('hide',!missedAny(collect()))}
+document.querySelectorAll('input[name=tm]').forEach(r=>r.addEventListener('change',()=>{
+  $('alt').classList.toggle('hide',document.querySelector('input[name=tm]:checked').value!=='no');
+  if(r.value==='yes'&&r.checked&&$('why').classList.contains('hide'))setTimeout(()=>{if(cur===3)$('next').click()},550);
+}));
+async function send(){
+  const a=collect();busy=true;$('next').disabled=true;msg('جارٍ الإرسال…');
+  try{
+    if(!ENDPOINT.startsWith('https://'))throw new Error('noendpoint');
+    await fetch(ENDPOINT,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(a)});
+    $('formView').classList.add('hide');$('doneView').classList.remove('hide');
+  }catch(e){
+    busy=false;$('next').disabled=false;
+    msg('تعذّر الإرسال. تأكد من اتصالك بالإنترنت، أو انسخ ردك وأرسله إلى الأستاذ مباشرة.','err');
+    $('copy').classList.remove('hide');
+  }
+}
+$('copy').onclick=async()=>{
+  const t=asText(collect());
+  try{await navigator.clipboard.writeText(t);msg('تم النسخ ✓','ok')}catch(e){prompt('انسخ النص:',t)}
+};
+
+
+show(0,'f');
+</script>
+</body>
+</html>
